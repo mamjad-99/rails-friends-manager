@@ -1,0 +1,45 @@
+<% if user_signed_in? %>
+
+  <% content_for :title, "Friends" %>
+
+  <h1 class="mb-4">Friends List</h1>
+
+  <table class="table table-bordered table-hover align-middle table-striped">
+    <thead class="thead-dark">
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Twitter</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @friends.each do |friend| %>
+        <% if friend.user == current_user %>
+          <tr>
+            <td class="pe-2">
+<%= link_to friend.first_name + ' ' + friend.last_name, friend %>
+            
+            <td class="pe-2"><%= friend.email %></td>
+            <td class="pe-2"><%= friend.phone %></td>
+            <td class="pe-2"><%= friend.twitter %></td>
+            
+            <td>
+                <%= button_to "Delete", friend, method: :delete, form: { class: "d-inline" }, class: "btn btn-sm btn-outline-danger" %>
+            </td>
+          </tr>
+        <% end %>
+
+      <% end %>
+    </tbody>
+  </table>
+
+  <%= link_to "New Friend", new_friend_path, class: "btn btn-secondary mt-3" %>
+
+<% else %>
+
+  <h1>Hello World</h1>
+  <p>This is first page</p>
+
+<% end %>
